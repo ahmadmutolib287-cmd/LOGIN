@@ -1,0 +1,11 @@
+{
+  "name": "Simulasi Login PHP",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspace",
+  "overrideCommand": false,
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "Web Login", "onAutoForward": "openBrowser" }
+  }
+}
