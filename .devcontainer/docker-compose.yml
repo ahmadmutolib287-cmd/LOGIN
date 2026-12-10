@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    volumes:
+      - ..:/workspace:cached
+    environment:
+      DB_HOST: db
+    command: php -S 0.0.0.0:8000 -t /workspace /workspace/router.php
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "yes"
+      MARIADB_DATABASE: simulasi_login
+    volumes:
+      - ../database.sql:/docker-entrypoint-initdb.d/database.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
